@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Stopwatch Web Application</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #0f172a;
+        color: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .container {
+        text-align: center;
+        background: #1e293b;
+        padding: 30px;
+        border-radius: 15px;
+        width: 350px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    h1 {
+        margin-bottom: 20px;
+    }
+
+    .time {
+        font-size: 2.5em;
+        margin-bottom: 20px;
+        letter-spacing: 2px;
+    }
+
+    .buttons button {
+        margin: 5px;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .start { background: #22c55e; color: white; }
+    .pause { background: #f59e0b; color: white; }
+    .reset { background: #ef4444; color: white; }
+    .lap { background: #3b82f6; color: white; }
+
+    .buttons button:hover {
+        opacity: 0.8;
+    }
+
+    .laps {
+        margin-top: 20px;
+        text-align: left;
+        max-height: 150px;
+        overflow-y: auto;
+        background: #0f172a;
+        padding: 10px;
+        border-radius: 10px;
+    }
+
+    .laps div {
+        padding: 5px;
+        border-bottom: 1px solid #334155;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Stopwatch</h1>
+    <div class="time" id="display">00:00:00</div>
+
+    <div class="buttons">
+        <button class="start" onclick="start()">Start</button>
+        <button class="pause" onclick="pause()">Pause</button>
+        <button class="reset" onclick="reset()">Reset</button>
+        <button class="lap" onclick="lap()">Lap</button>
+    </div>
+
+    <div class="laps" id="laps"></div>
+</div>
+
+<script>
+    let timer = null;
+    let seconds = 0;
+    let running = false;
+
+    function formatTime(sec) {
+        let hrs = Math.floor(sec / 3600);
+        let mins = Math.floor((sec % 3600) / 60);
+        let secs = sec % 60;
+
+        return (
+            String(hrs).padStart(2, '0') + ":" +
+            String(mins).padStart(2, '0') + ":" +
+            String(secs).padStart(2, '0')
+        );
+    }
+
+    function updateDisplay() {
+        document.getElementById("display").innerText = formatTime(seconds);
+    }
+
+    function start() {
+        if (!running) {
+            running = true;
+            timer = setInterval(() => {
+                seconds++;
+                updateDisplay();
+            }, 1000);
+        }
+    }
+
+    function pause() {
+        running = false;
+        clearInterval(timer);
+    }
+
+    function reset() {
+        running = false;
+        clearInterval(timer);
+        seconds = 0;
+        updateDisplay();
+        document.getElementById("laps").innerHTML = "";
+    }
+
+    function lap() {
+        if (running) {
+            let lapTime = formatTime(seconds);
+            let lapDiv = document.createElement("div");
+            lapDiv.innerText = "Lap: " + lapTime;
+            document.getElementById("laps").appendChild(lapDiv);
+        }
+    }
+</script>
+
+</body>
+</html>
